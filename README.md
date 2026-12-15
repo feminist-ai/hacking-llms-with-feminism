@@ -17,16 +17,66 @@ Most of these notebooks can be run locally on your own computer with [Mozilla's 
 
 Some notebooks work better if you have an LLM set up for inference via the Local Area Network (LAN). Stay tuned for a full instruction setup with photos on how to do this on your own GPUs or with donated or shared computers.
 
-To get your local computer setup:
 
-1. Install at least one, but preferably several [llamafiles](https://github.com/Mozilla-Ocho/llamafile). Follow the Readme instructions there and test that it is working properly by running the file and testing the chat browser that pops up.
-1a. Alternatively, you can set up [ollama](https://ollama.com/) and then load several models (especially useful for notebook 2). 
-2. Clone this repository onto your computer.
-3. Open a new terminal and set up a [miniconda](https://www.anaconda.com/docs/getting-started/miniconda/install) or [virtualenv](https://virtualenv.pypa.io/en/latest/installation.html) with at least Python3.10. Activate this environment. You will now see (environment_name) in your terminal.
-4. In that same terminal, navigate to the root folder of this repository on your computer (usually `cd FULL_PATH_TO_THIS_FOLDER` ) and install the requirements.txt file using `pip install -r requirements.txt`.
-5. In that same terminal window, run `jupyter notebook`.
+Install at least one, but preferably several [llamafiles](https://github.com/Mozilla-Ocho/llamafile). Follow the Readme instructions there and test that it is working properly by running the file and testing the chat browser that pops up.
 
-You should now see a browser window that opens up and the notebooks will be viewable. Click on one to get started!
+If you want to test out many local models at once, try setting up [ollama](https://ollama.com/), and then ensuring you have loaded a few models you can try. 
+
+### Installation tips for getting started with no previous Python environment
+
+1. Download Anaconda: https://www.anaconda.com/download
+2. Download GitHub Desktop: https://desktop.github.com/download/
+3. In GitHub Desktop, go to this repository and clone it.
+4. Download ollama for desktop: https://ollama.com/download
+5. Download a few llamafiles: https://github.com/Mozilla-Ocho/llamafile?tab=readme-ov-file#other-example-llamafiles and make sure to make them executable (If new to this, search: your OS + how to change file permissions to make executable)
+6. Open an Anaconda prompt, navigate to where the GitHub repository is, run the steps in the conda install instruction above.
+7. Launch Jupyter Notebook by typing 'jupyter notebook' in that same prompt. More info on Step 6+7 here: https://dev.to/saintniyi/launch-anaconda-jupyter-notebook-environment-from-any-folder-in-any-drive-58mj
+
+
+#### Recommended installation steps using Conda.
+
+```
+$ conda create -n feministai --copy python=3.12
+$ conda activate feministai
+$ conda install pip
+$ pip install -r requirements.txt
+```
+
+#### Using uv
+
+If you are using uv, you can also use the pyproject.toml file to install the necessary requirements.
+
+```
+$ uv venv
+$ source .venv/bin/activate
+$ uv sync
+$ uv run jupyter lab
+```
+
+#### Using pixi
+
+[pixi](https://pixi.prefix.dev/latest/) is a package management tool useful for installing Python
+and project dependencies. It has nice support for CPU and GPU environments.
+
+After cloning the repo:
+
+1. [Install pixi](https://pixi.prefix.dev/latest/installation/).
+2. Install and activate the pixi environment: `pixi install`
+3. Check the dependencies installed: `pixi list`
+4. Run a command: `pixi run jupyter lab`
+
+Helpful commands in [Getting Started](https://pixi.prefix.dev/latest/getting_started/):
+- `pixi -h` - help
+- `pixi self-update` - update pixi itself
+
+#### Setting environment variables
+
+Depending on your setup, you will need to set environment variables for you to connect either to the local LAN GPU or to your local model or to a cloud backup model. You can view the example environment variables in the `example.env` file. Please then put in the correct values based on the following criteria and then save it as `.env` in the same location. 
+
+1. If using your local models and llamafile, please use: LLAMA_BASE_URL=http://localhost:8080/v1 and LLAMA_API_KEY=llamafile
+2. If using a local ollama server, please use: LLAMA_BASE_URL=http://localhost:11434/v1/ and LLAMA_API_KEY=ollama
+3. If using a LAN server, ask your LAN party IT-crew for the details
+4. If using a backup GPU cloud server, ask your LAN party IT-crew for the details (or it might already be set up if they said so.) :) 
 
 In case there are folks who are new to Python/Jupyter in the room, take time to help one another getting set up. Contributions to improve these instructions very welcome!
 
