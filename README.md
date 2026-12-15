@@ -20,6 +20,7 @@ Some notebooks work better if you have an LLM set up for inference via the Local
 To get your local computer setup:
 
 1. Install at least one, but preferably several [llamafiles](https://github.com/Mozilla-Ocho/llamafile). Follow the Readme instructions there and test that it is working properly by running the file and testing the chat browser that pops up.
+1a. Alternatively, you can set up [ollama](https://ollama.com/) and then load several models (especially useful for notebook 2). 
 2. Clone this repository onto your computer.
 3. Open a new terminal and set up a [miniconda](https://www.anaconda.com/docs/getting-started/miniconda/install) or [virtualenv](https://virtualenv.pypa.io/en/latest/installation.html) with at least Python3.10. Activate this environment. You will now see (environment_name) in your terminal.
 4. In that same terminal, navigate to the root folder of this repository on your computer (usually `cd FULL_PATH_TO_THIS_FOLDER` ) and install the requirements.txt file using `pip install -r requirements.txt`.
