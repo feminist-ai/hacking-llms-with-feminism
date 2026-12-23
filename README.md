@@ -22,13 +22,17 @@ Install at least one, but preferably several [llamafiles](https://github.com/Moz
 
 If you want to test out many local models at once, try setting up [ollama](https://ollama.com/), and then ensuring you have loaded a few models you can try. 
 
-### Installation tips for getting started with no previous Python environment
+### Installation tips for getting started with no previous Python or Git environment
 
-1. Download Anaconda: https://www.anaconda.com/download
-2. Download GitHub Desktop: https://desktop.github.com/download/
-3. In GitHub Desktop, go to this repository and clone it.
-4. Download ollama for desktop: https://ollama.com/download
-5. Download a few llamafiles: https://github.com/Mozilla-Ocho/llamafile?tab=readme-ov-file#other-example-llamafiles and make sure to make them executable (If new to this, search: your OS + how to change file permissions to make executable)
+1. Download Anaconda: https://www.anaconda.com/download 
+* Why? Python distribution for data science and AI that bundles the conda package manager with prebuilt packages
+2. Download GitHub Desktop: https://desktop.github.com/download/ 
+* Why? Platform for hosting Git repositories and collaborating on code through pull requests, issues, and automated workflows
+3. In GitHub Desktop, go to this repository and clone it. 
+4. Download ollama for desktop: https://ollama.com/download 
+* Why? Tool for downloading and running open large language models locally
+5. Download a few llamafiles: https://github.com/Mozilla-Ocho/llamafile?tab=readme-ov-file#other-example-llamafiles and make sure to make them executable. If new to this, search: your OS + how to change file permissions to make executable. 
+* Why? Packages a large language model and everything needed to run it into a single executable file
 6. Open an Anaconda prompt, navigate to where the GitHub repository is, run the steps in the conda install instruction above.
 7. Launch Jupyter Notebook by typing 'jupyter notebook' in that same prompt. More info on Step 6+7 here: https://dev.to/saintniyi/launch-anaconda-jupyter-notebook-environment-from-any-folder-in-any-drive-58mj
 
@@ -40,6 +44,7 @@ $ conda create -n feministai --copy python=3.12
 $ conda activate feministai
 $ conda install pip
 $ pip install -r requirements.txt
+$ jupyter notebook
 ```
 
 #### Using uv
