@@ -85,6 +85,68 @@ Depending on your setup, you will need to set environment variables for you to c
 
 In case there are folks who are new to Python/Jupyter in the room, take time to help one another getting set up. Contributions to improve these instructions very welcome!
 
+
+### When things go wrong - debugging
+
+1. **I changed my env or model: what to check**
+
+* **Check your shell's environment variables.** If `LLAMA_BASE_URL` or `LLAMA_API_KEY` is set in your shell, it takes priority over `.env`. Check in the terminal you start Jupyter from:
+   ```
+   echo $LLAMA_BASE_URL
+   ```
+   If it prints an old address, check that your .env has the right values and source them into your shell.
+* **Restart Jupyter itself, not just the kernel.** The kernel gets its environment variables from the shell Jupyter was started in, so restarting only the kernel can keep the old values. Stop Jupyter in its terminal (`Ctrl+C`), then start it again.
+* **Quicker alternative without restarting:** run this in a cell. It reloads `.env`, replaces any old values from your shell, and creates the client again:
+   ```python
+   from dotenv import load_dotenv
+   load_dotenv(override=True)
+   client = get_client()
+   client.base_url
+   ```
+* **Check which model server you're connecting to:**
+   ```python
+   client.base_url
+   ```
+* **Still the old address?** Your shell may be loading the old variables automatically when it starts, for example from `~/.zshrc`, `~/.bashrc`, a conda environment, or tools like `dotenv`. Start Jupyter from a fresh shell.
+
+* **Changed your model?** Update `MODEL_NAME` to match one of the names from `get_model_names(client)` exactly. Names differ by server: ollama uses names like `gemma3:4b`, while llamafile often uses a file path like `/zip/Qwen3.5-0.8B-Q8_0.gguf`.
+
+
+2. **I don't see any listed models: what to check**
+
+   If `get_model_names(client)` returns an empty list or an error, the notebook is probably not talking to the right model server. Using some of the following cells in your jupyter notebook help you find out which server it's using:
+
+   - `get_model_names(client)` lists the names of the models the server offers.
+   - `client.base_url` shows the address the notebook is connecting to.
+   - `client.models.list()` shows the server's full answer, including models that `get_model_names` leaves out.
+
+   Compare `client.base_url` with `LLAMA_BASE_URL` in your `.env`:
+
+   - llamafile: `http://localhost:8080/v1/`
+   - ollama: `http://localhost:11434/v1/`
+
+
+3. **How do I know Jupyter is still processing my block?**
+
+   Look at the brackets to the left of each code cell:
+
+   - `[ ]`: empty brackets mean the cell hasn't run yet.
+   - `[*]`: the cell is running right now, or it's waiting in line behind another cell that is still running.
+   - `[1]`, `[2]`, …: the cell has finished. The number shows the order in which cells ran since the kernel started. For example, `[3]` means it was the third cell to run.
+
+   A model can take a while to answer, especially on the first prompt, so a `[*]` that lasts a minute or more is normal. If a cell stays at `[*]` much longer than that, check the terminal of your model server to see whether the request arrived. To stop the cell, use *Kernel → Interrupt*.
+   
+
+4. **Which model to choose to start with**
+
+   Larger models need a lot of GPU memory, and most laptops and desktops can't run them smoothly. Start with a small model to get the hang of it, then move on to larger ones.
+
+   At the time of writing (December 2026), the smallest llamafile Mozilla provides is **`Qwen3.5-0.8B-Q8_0.llamafile`**. Start here and see it work.
+
+   **Running into performance issues?** In our experience, llamafiles run better than Ollama on machines with less GPU power. If things are slow or crashing, close Ollama and use only llamafiles.
+
+
+
 ### Contributions
 
 Contributions are greatly welcome from any and all feminist hackers interested in exposing and challenging oppressive systems in LLMs.
