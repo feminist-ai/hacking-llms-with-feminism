@@ -22,13 +22,17 @@ Install at least one, but preferably several [llamafiles](https://github.com/Moz
 
 If you want to test out many local models at once, try setting up [ollama](https://ollama.com/), and then ensuring you have loaded a few models you can try. 
 
-### Installation tips for getting started with no previous Python environment
+### Installation tips for getting started with no previous Python or Git environment
 
-1. Download Anaconda: https://www.anaconda.com/download
-2. Download GitHub Desktop: https://desktop.github.com/download/
-3. In GitHub Desktop, go to this repository and clone it.
-4. Download ollama for desktop: https://ollama.com/download
-5. Download a few llamafiles: https://github.com/Mozilla-Ocho/llamafile?tab=readme-ov-file#other-example-llamafiles and make sure to make them executable (If new to this, search: your OS + how to change file permissions to make executable)
+1. Download Anaconda: https://www.anaconda.com/download 
+* Why? Python distribution for data science and AI that bundles the conda package manager with prebuilt packages
+2. Download GitHub Desktop: https://desktop.github.com/download/ 
+* Why? Platform for hosting Git repositories and collaborating on code through pull requests, issues, and automated workflows
+3. In GitHub Desktop, go to this repository and clone it. 
+4. Download ollama for desktop: https://ollama.com/download 
+* Why? Tool for downloading and running open large language models locally
+5. Download a few llamafiles: https://github.com/Mozilla-Ocho/llamafile?tab=readme-ov-file#other-example-llamafiles and make sure to make them executable. If new to this, search: your OS + how to change file permissions to make executable. 
+* Why? Packages a large language model and everything needed to run it into a single executable file
 6. Open an Anaconda prompt, navigate to where the GitHub repository is, run the steps in the conda install instruction above.
 7. Launch Jupyter Notebook by typing 'jupyter notebook' in that same prompt. More info on Step 6+7 here: https://dev.to/saintniyi/launch-anaconda-jupyter-notebook-environment-from-any-folder-in-any-drive-58mj
 
@@ -40,6 +44,7 @@ $ conda create -n feministai --copy python=3.12
 $ conda activate feministai
 $ conda install pip
 $ pip install -r requirements.txt
+$ jupyter notebook
 ```
 
 #### Using uv
@@ -79,6 +84,68 @@ Depending on your setup, you will need to set environment variables for you to c
 4. If using a backup GPU cloud server, ask your LAN party IT-crew for the details (or it might already be set up if they said so.) :) 
 
 In case there are folks who are new to Python/Jupyter in the room, take time to help one another getting set up. Contributions to improve these instructions very welcome!
+
+
+### When things go wrong - debugging
+
+1. **I changed my env or model: what to check**
+
+* **Check your shell's environment variables.** If `LLAMA_BASE_URL` or `LLAMA_API_KEY` is set in your shell, it takes priority over `.env`. Check in the terminal you start Jupyter from:
+   ```
+   echo $LLAMA_BASE_URL
+   ```
+   If it prints an old address, check that your .env has the right values and source them into your shell.
+* **Restart Jupyter itself, not just the kernel.** The kernel gets its environment variables from the shell Jupyter was started in, so restarting only the kernel can keep the old values. Stop Jupyter in its terminal (`Ctrl+C`), then start it again.
+* **Quicker alternative without restarting:** run this in a cell. It reloads `.env`, replaces any old values from your shell, and creates the client again:
+   ```python
+   from dotenv import load_dotenv
+   load_dotenv(override=True)
+   client = get_client()
+   client.base_url
+   ```
+* **Check which model server you're connecting to:**
+   ```python
+   client.base_url
+   ```
+* **Still the old address?** Your shell may be loading the old variables automatically when it starts, for example from `~/.zshrc`, `~/.bashrc`, a conda environment, or tools like `dotenv`. Start Jupyter from a fresh shell.
+
+* **Changed your model?** Update `MODEL_NAME` to match one of the names from `get_model_names(client)` exactly. Names differ by server: ollama uses names like `gemma3:4b`, while llamafile often uses a file path like `/zip/Qwen3.5-0.8B-Q8_0.gguf`.
+
+
+2. **I don't see any listed models: what to check**
+
+   If `get_model_names(client)` returns an empty list or an error, the notebook is probably not talking to the right model server. Using some of the following cells in your jupyter notebook help you find out which server it's using:
+
+   - `get_model_names(client)` lists the names of the models the server offers.
+   - `client.base_url` shows the address the notebook is connecting to.
+   - `client.models.list()` shows the server's full answer, including models that `get_model_names` leaves out.
+
+   Compare `client.base_url` with `LLAMA_BASE_URL` in your `.env`:
+
+   - llamafile: `http://localhost:8080/v1/`
+   - ollama: `http://localhost:11434/v1/`
+
+
+3. **How do I know Jupyter is still processing my block?**
+
+   Look at the brackets to the left of each code cell:
+
+   - `[ ]`: empty brackets mean the cell hasn't run yet.
+   - `[*]`: the cell is running right now, or it's waiting in line behind another cell that is still running.
+   - `[1]`, `[2]`, …: the cell has finished. The number shows the order in which cells ran since the kernel started. For example, `[3]` means it was the third cell to run.
+
+   A model can take a while to answer, especially on the first prompt, so a `[*]` that lasts a minute or more is normal. If a cell stays at `[*]` much longer than that, check the terminal of your model server to see whether the request arrived. To stop the cell, use *Kernel → Interrupt*.
+   
+
+4. **Which model to choose to start with**
+
+   Larger models need a lot of GPU memory, and most laptops and desktops can't run them smoothly. Start with a small model to get the hang of it, then move on to larger ones.
+
+   At the time of writing (December 2026), the smallest llamafile Mozilla provides is **`Qwen3.5-0.8B-Q8_0.llamafile`**. Start here and see it work.
+
+   **Running into performance issues?** In our experience, llamafiles run better than Ollama on machines with less GPU power. If things are slow or crashing, close Ollama and use only llamafiles.
+
+
 
 ### Contributions
 
